@@ -29,81 +29,432 @@
         overflow-x: hidden;
       }
 
-      .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-bottom: 20px; }
-      .header h1 { color: var(--upm-red); margin: 0; font-size: 24px; font-weight: 700; }
-      
-      .metrics-container { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
-      .metric-card { background: #fff; padding: 20px; border-radius: 10px; flex: 1; min-width: 200px; box-shadow: var(--card-shadow); border: 2px solid var(--upm-red); }
-      .metric-title { font-size: 11px; color: #777; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-      .metric-value { font-size: 28px; font-weight: bold; color: var(--text); margin-top: 8px; }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        color: var(--upm-red);
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+      }
 
-      .toolbar { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; background: #fff; padding: 15px; border-radius: 10px; box-shadow: var(--card-shadow); align-items: center; }
-      .toolbar input, .toolbar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; flex: 1; min-width: 150px; font-family: inherit; font-size: 13px; background: #fdfdfd; }
-      .toolbar input:focus, .toolbar select:focus { outline: none; border-color: var(--crm-blue); background: #fff; }
-      .search-box { flex: 2; min-width: 250px !important; }
+      .metrics-container {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .metric-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        flex: 1;
+        min-width: 200px;
+        box-shadow: var(--card-shadow);
+        border: 2px solid var(--upm-red);
+      }
+      .metric-title {
+        font-size: 11px;
+        color: #777;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .metric-value {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--text);
+        margin-top: 8px;
+      }
 
-      .table-container { background: #fff; border-radius: 10px; box-shadow: var(--card-shadow); overflow-x: auto; margin-bottom: 20px; }
-      table { width: 100%; border-collapse: collapse; text-align: left; }
-      th { background-color: #fafafa; color: #555; padding: 14px 15px; font-weight: 600; font-size: 12px; text-transform: uppercase; border-bottom: 2px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
-      th span.sort-icon { font-size: 10px; margin-left: 5px; color: var(--upm-red); }
-      td { padding: 14px 15px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
-      tr:hover { background-color: #f7f9fc; }
-      tr.row-missing-files { border-left: 4px solid #ff4d4d; }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: var(--card-shadow);
+        align-items: center;
+      }
+      .toolbar input,
+      .toolbar select {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        flex: 1;
+        min-width: 150px;
+        font-family: inherit;
+        font-size: 13px;
+        background: #fdfdfd;
+      }
+      .toolbar input:focus,
+      .toolbar select:focus {
+        outline: none;
+        border-color: var(--crm-blue);
+        background: #fff;
+      }
+      .search-box {
+        flex: 2;
+        min-width: 250px !important;
+      }
 
-      .badge { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; white-space: nowrap; }
-      .badge-green { background-color: #e3fbed; color: #107c41; }
-      .badge-yellow { background-color: #fff4ce; color: #292929; }
-      .badge-blue { background-color: #e1f0fa; color: #005a9e; }
-      .badge-gray { background-color: #f0f0f0; color: #666666; }
+      .table-container {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: var(--card-shadow);
+        overflow-x: auto;
+        margin-bottom: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      th {
+        background-color: #fafafa;
+        color: #555;
+        padding: 14px 15px;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        border-bottom: 2px solid var(--border);
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+      th span.sort-icon {
+        font-size: 10px;
+        margin-left: 5px;
+        color: var(--upm-red);
+      }
+      td {
+        padding: 14px 15px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        vertical-align: middle;
+      }
+      tr:hover {
+        background-color: #f7f9fc;
+      }
+      tr.row-missing-files {
+        border-left: 4px solid #ff4d4d;
+      }
 
-      .btn { padding: 7px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-      .btn:hover{box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);}
-      .btn-view { background-color: var(--crm-blue); color: white; margin-right: 5px; }
-      .btn-view:hover { background-color: #00457a; }
-      .btn-drive { background-color: #f3f2f1; color: #323130; border: 1px solid #c8c6c4; margin-right: 5px; }
-      .btn-save { background-color: var(--upm-red); color: white; padding: 10px 20px; font-size: 14px; }
-      .btn-load-more { display: block; margin: 0 auto 30px auto; background: #eee; color: #333; padding: 10px 30px; border-radius: 20px; font-size: 14px; font-weight: 600; }
-      
+      .badge {
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .badge-green {
+        background-color: #e3fbed;
+        color: #107c41;
+      }
+      .badge-yellow {
+        background-color: #fff4ce;
+        color: #292929;
+      }
+      .badge-blue {
+        background-color: #e1f0fa;
+        color: #005a9e;
+      }
+      .badge-gray {
+        background-color: #f0f0f0;
+        color: #666666;
+      }
+
+      .btn {
+        padding: 7px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        transition: 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn:hover {
+        box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);
+      }
+      .btn-view {
+        background-color: var(--crm-blue);
+        color: white;
+        margin-right: 5px;
+      }
+      .btn-view:hover {
+        background-color: #00457a;
+      }
+      .btn-drive {
+        background-color: #f3f2f1;
+        color: #323130;
+        border: 1px solid #c8c6c4;
+        margin-right: 5px;
+      }
+      .btn-save {
+        background-color: var(--upm-red);
+        color: white;
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      .btn-load-more {
+        display: block;
+        margin: 0 auto 30px auto;
+        background: #eee;
+        color: #333;
+        padding: 10px 30px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
       /* SIDEBAR CRM */
-      .crm-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); display: none; z-index: 999; backdrop-filter: blur(2px); transition: opacity 0.3s; }
-      .crm-sidebar { position: fixed; top: 0; right: -600px; width: 500px; max-width: 100vw; height: 100vh; background: #f8f9fa; box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1); z-index: 1000; transition: right 0.3s ease; display: flex; flex-direction: column; }
-      .crm-sidebar.active { right: 0; }
-      .crm-header { padding: 25px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; }
-      .crm-header-info { display: flex; align-items: center; gap: 15px; }
-      .crm-avatar { width: 50px; height: 50px; background: var(--upm-red); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
-      .crm-title { margin: 0; font-size: 18px; color: #222; }
-      .crm-subtitle { margin: 5px 0 0 0; font-size: 12px; color: #777; }
-      .crm-close { background: none; border: none; font-size: 24px; color: #999; cursor: pointer; padding: 0; line-height: 1; }
-      .crm-body { padding: 20px 25px; flex-grow: 1; overflow-y: auto; }
-      .crm-section { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02); }
-      .crm-section h3 { margin: 0 0 15px 0; font-size: 14px; border-bottom: 1px solid #eee; padding-bottom: 10px; text-transform: uppercase; }
-      .crm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-      .crm-item { display: flex; flex-direction: column; }
-      .crm-item.full { grid-column: 1 / -1; }
-      .crm-label { font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
-      .crm-val { font-size: 14px; color: #222; font-weight: 600; word-break: break-word; }
-      .crm-footer { padding: 15px 25px; background: #fff; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+      .crm-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: none;
+        z-index: 999;
+        backdrop-filter: blur(2px);
+        transition: opacity 0.3s;
+      }
+      .crm-sidebar {
+        position: fixed;
+        top: 0;
+        right: -600px;
+        width: 500px;
+        max-width: 100vw;
+        height: 100vh;
+        background: #f8f9fa;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        transition: right 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .crm-sidebar.active {
+        right: 0;
+      }
+      .crm-header {
+        padding: 25px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .crm-header-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .crm-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--upm-red);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .crm-title {
+        margin: 0;
+        font-size: 18px;
+        color: #222;
+      }
+      .crm-subtitle {
+        margin: 5px 0 0 0;
+        font-size: 12px;
+        color: #777;
+      }
+      .crm-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #999;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+      }
+      .crm-body {
+        padding: 20px 25px;
+        flex-grow: 1;
+        overflow-y: auto;
+      }
+      .crm-section {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      .crm-section h3 {
+        margin: 0 0 15px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .crm-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .crm-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .crm-item.full {
+        grid-column: 1 / -1;
+      }
+      .crm-label {
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .crm-val {
+        font-size: 14px;
+        color: #222;
+        font-weight: 600;
+        word-break: break-word;
+      }
+      .crm-footer {
+        padding: 15px 25px;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 10px;
+      }
 
       /* MODALES Y TOASTS */
-      .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 1001; padding: 20px; }
-      .modal { background: #fff; padding: 25px 30px; border-radius: 8px; width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto; }
-      .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; }
-      .modal h2 { margin: 0; color: var(--upm-red); }
-      .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
-      .form-group { margin-bottom: 15px; }
-      .form-group.full { grid-column: 1 / -1; }
-      .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 12px; color: #555; }
-      .form-group input, .form-group select { width: 100%; padding: 8px 10px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; font-size: 13px; }
-      .modal-footer { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; text-align: right; }
-      .toasts { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1100; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
-      .toast { background: #323130; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); border-left: 4px solid #107c41; }
-      .toast-warn { border-left-color: var(--upm-gold); }
-      .toast-error { border-left-color: #ff4d4d; }
-      body.no-scroll { overflow: hidden; }
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1001;
+        padding: 20px;
+      }
+      .modal {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .modal h2 {
+        margin: 0;
+        color: var(--upm-red);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 12px;
+        color: #555;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 8px 10px;
+        box-sizing: border-box;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 13px;
+      }
+      .modal-footer {
+        margin-top: 20px;
+        border-top: 1px solid var(--border);
+        padding-top: 15px;
+        text-align: right;
+      }
+      .toasts {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1100;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        pointer-events: none;
+      }
+      .toast {
+        background: #323130;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        border-left: 4px solid #107c41;
+      }
+      .toast-warn {
+        border-left-color: var(--upm-gold);
+      }
+      .toast-error {
+        border-left-color: #ff4d4d;
+      }
+      body.no-scroll {
+        overflow: hidden;
+      }
 
       @media (max-width: 768px) {
-        .crm-sidebar { width: 100%; }
-        .crm-grid, .form-grid { grid-template-columns: 1fr; }
+        .crm-sidebar {
+          width: 100%;
+        }
+        .crm-grid,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -112,33 +463,74 @@
       <h1>Panel - Educación Continua</h1>
       <div class="header-actions">
         <small id="ultima-act"></small>
-        <span id="contador" class="badge badge-gray" role="status">Sincronizando...</span>
-        <button type="button" id="btn-refresh" class="btn btn-drive">↻ Actualizar</button>
+        <span id="contador" class="badge badge-gray" role="status"
+          >Sincronizando...</span
+        >
+        <button type="button" id="btn-refresh" class="btn btn-drive">
+          ↻ Actualizar
+        </button>
       </div>
     </header>
 
     <main>
       <!-- Módulo de Análisis de Datos -->
       <section class="metrics-container" id="metrics-module">
-        <div class="metric-card"><div class="metric-title">Total Registros</div><div class="metric-value" id="metric-total">0</div></div>
-        <div class="metric-card"><div class="metric-title">Expedientes Faltantes</div><div class="metric-value" id="metric-pendientes">0</div></div>
-        <div class="metric-card"><div class="metric-title">Sin Pago Registrado</div><div class="metric-value" id="metric-sinpago">0</div></div>
-        <div class="metric-card"><div class="metric-title">Nuevos Ingresos</div><div class="metric-value" id="metric-nuevos">0</div></div>
+        <div class="metric-card">
+          <div class="metric-title">Total Registros</div>
+          <div class="metric-value" id="metric-total">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Expedientes Faltantes</div>
+          <div class="metric-value" id="metric-pendientes">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Sin Pago Registrado</div>
+          <div class="metric-value" id="metric-sinpago">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Leads con Expediente Completo</div>
+          <div class="metric-value" id="metric-nuevos">0</div>
+        </div>
       </section>
 
       <!-- Buscador y Controles -->
       <div class="toolbar" role="search">
-        <input type="text" id="searchInput" class="search-box" placeholder="Buscar alumno, ID, matrícula, correo..." autocomplete="off"/>
-        <select id="filterCurso"><option value="ALL">Todos los Cursos</option></select>
-        <select id="filterStatus"><option value="ALL">Todos los Estatus</option></select>
-        <button type="button" id="btn-mas-filtros" class="btn btn-drive">Más filtros</button>
-        <button type="button" id="btn-nuevo" class="btn btn-save" style="margin: 0; width: auto; white-space: nowrap">+ Nuevo Registro</button>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Buscar alumno, ID, matrícula, correo..."
+          autocomplete="off"
+        />
+        <select id="filterCurso">
+          <option value="ALL">Todos los Cursos</option>
+        </select>
+        <select id="filterStatus">
+          <option value="ALL">Todos los Estatus</option>
+        </select>
+        <button type="button" id="btn-mas-filtros" class="btn btn-drive">
+          Más filtros
+        </button>
+        <button
+          type="button"
+          id="btn-nuevo"
+          class="btn btn-save"
+          style="margin: 0; width: auto; white-space: nowrap"
+        >
+          + Nuevo Registro
+        </button>
       </div>
 
       <div class="toolbar" id="toolbar-extra" hidden>
-        <select id="filterCiclo"><option value="ALL">Todos los Ciclos</option></select>
-        <select id="filterModalidad"><option value="ALL">Todas las Modalidades</option></select>
-        <select id="filterAsesor"><option value="ALL">Todos los Asesores</option></select>
+        <select id="filterCiclo">
+          <option value="ALL">Todos los Ciclos</option>
+        </select>
+        <select id="filterModalidad">
+          <option value="ALL">Todas las Modalidades</option>
+        </select>
+        <select id="filterAsesor">
+          <option value="ALL">Todos los Asesores</option>
+        </select>
         <select id="filterExpediente">
           <option value="ALL">Expediente: todos</option>
           <option value="con">Con expediente</option>
@@ -152,33 +544,73 @@
       </div>
 
       <div class="toolbar" style="padding: 10px 15px">
-        <button type="button" id="btn-limpiar" class="btn btn-drive" disabled>Limpiar filtros</button>
-        <button type="button" id="btn-exportar" class="btn btn-drive">⬇ Exportar CSV</button>
+        <button type="button" id="btn-limpiar" class="btn btn-drive" disabled>
+          Limpiar filtros
+        </button>
+        <button type="button" id="btn-exportar" class="btn btn-drive">
+          ⬇ Exportar CSV
+        </button>
       </div>
 
-      <p class="resumen" id="resumen" style="font-size:13px; color:#555; padding-bottom:10px;"></p>
+      <p
+        class="resumen"
+        id="resumen"
+        style="font-size: 13px; color: #555; padding-bottom: 10px"
+      ></p>
 
       <div class="table-container" id="tabla-principal">
         <table>
           <thead>
             <tr>
-              <th scope="col" data-sort="idRegistro">ID <span class="sort-icon" id="sort-idRegistro"></span></th>
-              <th scope="col" data-sort="nombreCompleto">Contacto <span class="sort-icon" id="sort-nombreCompleto"></span></th>
-              <th scope="col" data-sort="matricula">Matrícula <span class="sort-icon" id="sort-matricula"></span></th>
-              <th scope="col" data-sort="curso">Programa Académico <span class="sort-icon" id="sort-curso"></span></th>
-              <th scope="col" data-sort="status">Estatus <span class="sort-icon" id="sort-status"></span></th>
-              <th scope="col" data-sort="fechaRegistro">F. Formulario <span class="sort-icon" id="sort-fechaRegistro">▼</span></th>
-              <th scope="col" data-sort="fechaServo">F. SERVO <span class="sort-icon" id="sort-fechaServo"></span></th>
+              <th scope="col" data-sort="idRegistro">
+                ID <span class="sort-icon" id="sort-idRegistro"></span>
+              </th>
+              <th scope="col" data-sort="nombreCompleto">
+                Contacto
+                <span class="sort-icon" id="sort-nombreCompleto"></span>
+              </th>
+              <th scope="col" data-sort="matricula">
+                Matrícula <span class="sort-icon" id="sort-matricula"></span>
+              </th>
+              <th scope="col" data-sort="curso">
+                Programa Académico
+                <span class="sort-icon" id="sort-curso"></span>
+              </th>
+              <th scope="col" data-sort="status">
+                Estatus <span class="sort-icon" id="sort-status"></span>
+              </th>
+              <th scope="col" data-sort="fechaRegistro">
+                F. Formulario
+                <span class="sort-icon" id="sort-fechaRegistro">▼</span>
+              </th>
+              <th scope="col" data-sort="fechaServo">
+                F. SERVO <span class="sort-icon" id="sort-fechaServo"></span>
+              </th>
               <th scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody id="tabla-body">
-            <tr><td colspan="8" style="text-align: center; padding: 30px; color: #666">Cargando base de datos...</td></tr>
+            <tr>
+              <td
+                colspan="8"
+                style="text-align: center; padding: 30px; color: #666"
+              >
+                Cargando base de datos...
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <button type="button" id="btn-load-more" class="btn btn-load-more" style="display: none" onclick="cargarMasRegistros()">Mostrar más registros</button>
+      <button
+        type="button"
+        id="btn-load-more"
+        class="btn btn-load-more"
+        style="display: none"
+        onclick="cargarMasRegistros()"
+      >
+        Mostrar más registros
+      </button>
     </main>
 
     <!-- PANEL LATERAL TIPO CRM -->
@@ -189,53 +621,112 @@
           <div class="crm-avatar" id="crm-avatar">A</div>
           <div>
             <h2 class="crm-title" id="crm-nombre">Nombre Alumno</h2>
-            <p class="crm-subtitle" id="crm-id-fecha">ID: 000 | Formulario: 00/00/0000</p>
+            <p class="crm-subtitle" id="crm-id-fecha">
+              ID: 000 | Formulario: 00/00/0000
+            </p>
             <div style="margin-top: 5px" id="crm-badges"></div>
           </div>
         </div>
-        <button type="button" class="crm-close" id="crm-close" onclick="cerrarSidebar()">×</button>
+        <button
+          type="button"
+          class="crm-close"
+          id="crm-close"
+          onclick="cerrarSidebar()"
+        >
+          ×
+        </button>
       </div>
       <div class="crm-body" id="crm-content"></div>
       <div class="crm-footer" id="crm-footer"></div>
     </div>
 
     <!-- MODAL DE FORMULARIO COMPLETO -->
-    <div id="formModal" class="modal-overlay" onclick="cerrarModalExterno(event)">
+    <div
+      id="formModal"
+      class="modal-overlay"
+      onclick="cerrarModalExterno(event)"
+    >
       <div class="modal">
         <div class="modal-header">
           <h2 id="modal-titulo">Editar Registro</h2>
-          <button type="button" class="crm-close" onclick="cerrarModal()">×</button>
+          <button type="button" class="crm-close" onclick="cerrarModal()">
+            ×
+          </button>
         </div>
         <form id="registroForm" onsubmit="guardarFormulario(event)">
           <input type="hidden" id="f_action" value="update" />
           <div class="form-grid" id="form-fields"></div>
           <div id="listas" hidden></div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-drive" onclick="cerrarModal()">Cancelar</button>
-            <button type="submit" id="btn-submit-form" class="btn btn-save" style="width: auto">Guardar Registro</button>
+            <button type="button" class="btn btn-drive" onclick="cerrarModal()">
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              id="btn-submit-form"
+              class="btn btn-save"
+              style="width: auto"
+            >
+              Guardar Registro
+            </button>
           </div>
         </form>
       </div>
     </div>
 
     <!-- NUEVO: MODAL BOLSA DE LEADS (ATENDER PROSPECTO) -->
-    <div id="modalAsignar" class="modal-overlay" style="z-index: 1005;">
-      <div class="modal" style="max-width: 420px; padding: 25px;">
-        <h3 style="margin-top:0; color:var(--upm-red);">Reclamar y Atender Prospecto</h3>
-        <p style="font-size:13px; color:#555; margin-bottom: 20px;">Al atender a este prospecto, el sistema <strong>creará su carpeta de Google Drive</strong> y le enviará el <strong>correo de bienvenida/cobro</strong> con tus datos de contacto.</p>
-        
-        <div class="form-group" style="margin-bottom: 25px;">
+    <div id="modalAsignar" class="modal-overlay" style="z-index: 1005">
+      <div class="modal" style="max-width: 420px; padding: 25px">
+        <h3 style="margin-top: 0; color: var(--upm-red)">
+          Reclamar y Atender Prospecto
+        </h3>
+        <p style="font-size: 13px; color: #555; margin-bottom: 20px">
+          Al atender a este prospecto, el sistema
+          <strong>creará su carpeta de Google Drive</strong> y le enviará el
+          <strong>correo de bienvenida/cobro</strong> con tus datos de contacto.
+        </p>
+
+        <div class="form-group" style="margin-bottom: 25px">
           <label>Selecciona tu nombre como Asesor:</label>
-          <select id="selectAsesorModal" style="width: 100%; padding: 12px; border-radius: 6px; font-size: 14px;">
+          <select
+            id="selectAsesorModal"
+            style="
+              width: 100%;
+              padding: 12px;
+              border-radius: 6px;
+              font-size: 14px;
+            "
+          >
             <option value="">-- Elige un Asesor --</option>
-            <option value="asesor.educativo03@pontificia.edu.mx|Lic. María Leticia">Lic. María Leticia</option>
-            <option value="asesor.educativo@pontificia.edu.mx|Lic. Verónica Araceli Gómez López">Lic. Verónica Araceli Gómez López</option>
+            <option
+              value="asesor.educativo03@pontificia.edu.mx|Lic. María Leticia"
+            >
+              Lic. María Leticia
+            </option>
+            <option
+              value="asesor.educativo@pontificia.edu.mx|Lic. Verónica Araceli Gómez López"
+            >
+              Lic. Verónica Araceli Gómez López
+            </option>
           </select>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-drive" onclick="cerrarModalAsignar()">Cancelar</button>
-          <button type="button" class="btn btn-save" id="btn-confirmar-asignacion" onclick="confirmarAsignacion()">Confirmar y Enviar Correo</button>
+        <div style="display: flex; justify-content: flex-end; gap: 10px">
+          <button
+            type="button"
+            class="btn btn-drive"
+            onclick="cerrarModalAsignar()"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn btn-save"
+            id="btn-confirmar-asignacion"
+            onclick="confirmarAsignacion()"
+          >
+            Confirmar y Enviar Correo
+          </button>
         </div>
       </div>
     </div>
@@ -244,13 +735,14 @@
 
     <script>
       /* =====================================================================
-         CONFIGURACIÓN
-         ===================================================================== */
-      const API_URL = "https://script.google.com/macros/s/AKfycbzgIOeq8Fr3hPRhzk5u-7dZIfdj1bJTy63xF7rWFo4lQZvR7IXK_GBXYuLtNlMZuhXP/exec";
+               CONFIGURACIÓN
+               ===================================================================== */
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbzgIOeq8Fr3hPRhzk5u-7dZIfdj1bJTy63xF7rWFo4lQZvR7IXK_GBXYuLtNlMZuhXP/exec";
       const CACHE_KEY = "upm_alumnos_cache_v1";
       const ITEMS_POR_PAGINA = 50;
       const TIMEOUT_MS = 30000;
-      
+
       const CAMPOS = [
         { sec: "Bloque 1: Identidad y Contacto" },
         { k: "idRegistro", l: "1. ID", ro: true, ph: "Autogenerado" },
@@ -262,7 +754,13 @@
         { k: "telefono", l: "7. Teléfono", t: "tel" },
 
         { sec: "Bloque 2: Programa Académico y Pagos" },
-        { k: "curso", l: "8. Curso / Programa", req: true, full: true, list: true },
+        {
+          k: "curso",
+          l: "8. Curso / Programa",
+          req: true,
+          full: true,
+          list: true,
+        },
         { k: "ciclo", l: "9. Ciclo", list: true },
         { k: "modalidad", l: "10. Modalidad", list: true },
         { k: "montoAPagar", l: "11. Monto a pagar" },
@@ -270,7 +768,7 @@
         { k: "pagado", l: "13. Pagado" },
 
         { sec: "Bloque 3: Expediente y Fechas" },
-        { k: "urlExpediente", l: "14. Drive (Expediente)", t: "url", full: true },
+        { k: "urlExpediente", l: "14. Drive", t: "url", full: true },
         { k: "referencia", l: "15. Referencia Bancaria" },
         { k: "fechaRegistro", l: "16. Fecha de Registro", t: "text" },
         { k: "fechaServo", l: "17. Fecha de Inscripción Servo", t: "date" },
@@ -282,35 +780,201 @@
         { k: "ocupacion", l: "21. Ocupación", list: true },
         { k: "diocesis", l: "22. Diócesis", list: true },
         { k: "asignacion", l: "23. Asignación", list: true },
-        { k: "documentoRecibe", l: "24. Documento que recibe", list: true },
+        { k: "documentoRecibe", l: "24. Envió documentos", list: true },
         { k: "requiereFactura", l: "25. ¿Requiere factura?", list: true },
         { k: "reembolso", l: "26. Reembolso" },
         { k: "asesor", l: "27. Asesor Asignado", list: true, ro: true }, // Asesor es Read-Only en form general para obligar usar Bolsa
         { k: "correoAsesor", l: "28. Correo Asesor", t: "email", ro: true },
       ];
-      
-      const LABEL = Object.fromEntries(CAMPOS.filter((c) => c.k).map((c) => [c.k, c.l]));
+
+      const LABEL = Object.fromEntries(
+        CAMPOS.filter((c) => c.k).map((c) => [c.k, c.l]),
+      );
       const PERFIL = [
-        ["Información de Contacto e Identidad", ["correo", "telefono", "genero"]],
-        ["Perfil Académico", ["curso", "ciclo", "modalidad", "gradoEstudios", "ocupacion", "diocesis", "asignacion"]],
-        ["Pagos y Facturación", ["montoAPagar", "descuento", "pagado", "referencia", "requiereFactura", "documentoRecibe", "reembolso"]],
-        ["Gestión Interna y Fechas", ["asesor", "correoAsesor", "medio", "fechaRegistro", "fechaServo"]],
+        [
+          "Identidad y Contacto",
+          ["matricula", "apellidos", "nombres", "genero", "correo", "telefono"],
+        ],
+        [
+          "Programa Académico y Pagos",
+          ["curso", "ciclo", "modalidad", "montoAPagar", "descuento", "pagado"],
+        ],
+        [
+          "Expediente y Fechas",
+          [
+            "urlExpediente",
+            "referencia",
+            "fechaRegistro",
+            "fechaServo",
+            "status",
+          ],
+        ],
+        [
+          "Detalles Adicionales y Asignación",
+          [
+            "medio",
+            "gradoEstudios",
+            "ocupacion",
+            "diocesis",
+            "asignacion",
+            "documentoRecibe",
+            "requiereFactura",
+            "reembolso",
+            "asesor",
+            "correoAsesor",
+          ],
+        ],
       ];
-      
-      let dataGlobal = [], datosFiltrados = [], mapaPorId = new Map(), asesorCorreo = {};
-      let currentSortColumn = "fechaRegistro", currentSortAsc = false, paginaActual = 1, cargando = false, formOriginal = null;
-      
-      const FILTROS_DOM = { curso: "filterCurso", status: "filterStatus", ciclo: "filterCiclo", modalidad: "filterModalidad", asesor: "filterAsesor", expediente: "filterExpediente", pago: "filterPago" };
-      const FILTROS_DINAMICOS = { curso: "Todos los Cursos", status: "Todos los Estatus", ciclo: "Todos los Ciclos", modalidad: "Todas las Modalidades", asesor: "Todos los Asesores" };
+
+      let dataGlobal = [],
+        datosFiltrados = [],
+        mapaPorId = new Map(),
+        asesorCorreo = {};
+      let currentSortColumn = "fechaRegistro",
+        currentSortAsc = false,
+        paginaActual = 1,
+        cargando = false,
+        formOriginal = null;
+
+      const FILTROS_DOM = {
+        curso: "filterCurso",
+        status: "filterStatus",
+        ciclo: "filterCiclo",
+        modalidad: "filterModalidad",
+        asesor: "filterAsesor",
+        expediente: "filterExpediente",
+        pago: "filterPago",
+      };
+      const FILTROS_DINAMICOS = {
+        curso: "Todos los Cursos",
+        status: "Todos los Estatus",
+        ciclo: "Todos los Ciclos",
+        modalidad: "Todas las Modalidades",
+        asesor: "Todos los Asesores",
+      };
 
       const $ = (id) => document.getElementById(id);
-      const collator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+      const collator = new Intl.Collator("es", {
+        numeric: true,
+        sensitivity: "base",
+      });
 
-      function esc(v) { return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
-      function normalizar(texto) { return !texto ? "" : String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-      function fmtFecha(iso) { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : iso || ""; }
-      function urlSegura(u) { const s = String(u || "").trim(); return /^https?:\/\//i.test(s) ? s : ""; }
-      
+      function esc(v) {
+        return String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function normalizar(texto) {
+        return !texto
+          ? ""
+          : String(texto)
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toLowerCase();
+      }
+      const TZ = "America/Mexico_City";
+      const p2 = (n) => String(n).padStart(2, "0");
+
+      function parseFecha(v) {
+        const s = String(v ?? "").trim();
+        if (!s) return null;
+        let m = s.match(
+          /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/,
+        );
+        if (m)
+          return {
+            d: +m[1],
+            mo: +m[2],
+            y: +m[3],
+            h: +(m[4] || 0),
+            mi: +(m[5] || 0),
+            s: +(m[6] || 0),
+          };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+          const [y, mo, d] = s.split("-").map(Number);
+          return { y, mo, d, h: 0, mi: 0, s: 0 };
+        }
+        if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+          const dt = new Date(s);
+          if (isNaN(dt)) return null;
+          const p = Object.fromEntries(
+            new Intl.DateTimeFormat("en-GB", {
+              timeZone: TZ,
+              hourCycle: "h23",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            })
+              .formatToParts(dt)
+              .map((x) => [x.type, x.value]),
+          );
+          return {
+            y: +p.year,
+            mo: +p.month,
+            d: +p.day,
+            h: +p.hour,
+            mi: +p.minute,
+            s: +p.second,
+          };
+        }
+        return null;
+      }
+      function fmtFecha(v, conHora = false) {
+        const f = parseFecha(v);
+        if (!f) return String(v ?? "");
+        return (
+          `${p2(f.d)}/${p2(f.mo)}/${f.y}` +
+          (conHora ? ` ${p2(f.h)}:${p2(f.mi)}:${p2(f.s)}` : "")
+        );
+      }
+      function tsFecha(v) {
+        const f = parseFecha(v);
+        return f ? Date.UTC(f.y, f.mo - 1, f.d, f.h, f.mi, f.s) : 0;
+      }
+      function fechaInput(v) {
+        const f = parseFecha(v);
+        return f ? `${f.y}-${p2(f.mo)}-${p2(f.d)}` : "";
+      }
+
+      function fmtCampo(k, v) {
+        if (v === null || v === undefined || v === "") return "";
+        switch (k) {
+          case "fechaRegistro":
+            return fmtFecha(v, true);
+          case "fechaServo":
+            return fmtFecha(v);
+          case "montoAPagar":
+          case "pagado":
+            return typeof v === "number"
+              ? v.toLocaleString("es-MX", {
+                  style: "currency",
+                  currency: "MXN",
+                })
+              : v;
+          case "descuento":
+            return typeof v === "number"
+              ? (v <= 1 ? +(v * 100).toFixed(2) : v) + "%"
+              : v;
+          default:
+            return v;
+        }
+      }
+      function urlSegura(u) {
+        const s = String(u || "").trim();
+        return /^https?:\/\//i.test(s) ? s : "";
+      }
+
       function toast(msg, tipo = "ok") {
         const d = document.createElement("div");
         d.className = "toast" + (tipo === "ok" ? "" : " toast-" + tipo);
@@ -322,11 +986,23 @@
       function prep(r) {
         const a = { ...r };
         for (const k in a) if (typeof a[k] === "string") a[k] = a[k].trim();
-        a.nombreCompleto = a.nombreCompleto || `${a.nombres} ${a.apellidos}`.trim();
+        a.nombreCompleto =
+          a.nombreCompleto || `${a.nombres} ${a.apellidos}`.trim();
         a._tel = String(a.telefono || "").replace(/\D/g, "");
-        a._conExp = String(a.urlExpediente || "").trim() !== "";
-        a._sinPago = ["", "no", "0", "pendiente"].includes(normalizar(a.pagado).trim());
-        a._idx = normalizar([a.idRegistro, a.matricula, a.nombreCompleto, a.correo, a.telefono, a.curso, a.status, a.asesor].join(" "));
+        a._conExp = String(a.documentoRecibe || "").trim() !== "";
+        a._sinPago = !a._conExp;
+        a._idx = normalizar(
+          [
+            a.idRegistro,
+            a.matricula,
+            a.nombreCompleto,
+            a.correo,
+            a.telefono,
+            a.curso,
+            a.status,
+            a.asesor,
+          ].join(" "),
+        );
         return a;
       }
 
@@ -339,13 +1015,21 @@
       }
 
       function setEstado(tipo) {
-        const mapa = { sync: ["badge-gray", "Sincronizando..."], bajando: ["badge-yellow", "Descargando..."], online: ["badge-green", "En línea"], offline: ["badge-yellow", "Sin conexión"] };
-        $("contador").innerHTML = `<span class="badge ${mapa[tipo][0]}">${mapa[tipo][1]}</span>`;
+        const mapa = {
+          sync: ["badge-gray", "Sincronizando..."],
+          bajando: ["badge-yellow", "Descargando..."],
+          online: ["badge-green", "En línea"],
+          offline: ["badge-yellow", "Sin conexión"],
+        };
+        $("contador").innerHTML =
+          `<span class="badge ${mapa[tipo][0]}">${mapa[tipo][1]}</span>`;
       }
 
       async function cargarDatos() {
         if (cargando) return;
-        cargando = true; $("btn-refresh").disabled = true; setEstado("bajando");
+        cargando = true;
+        $("btn-refresh").disabled = true;
+        setEstado("bajando");
         const ctrl = new AbortController();
         const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
         try {
@@ -353,13 +1037,20 @@
           const json = await res.json();
           if (json.status !== "success") throw new Error(json.message);
           aplicarDatos(json.data);
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data: json.data }));
+          sessionStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ data: json.data }),
+          );
           setEstado("online");
         } catch (err) {
           setEstado("offline");
-          if (!dataGlobal.length) $("tabla-body").innerHTML = `<tr><td colspan="8" style="text-align:center; color:red; padding:20px;">Error de conexión.</td></tr>`;
+          if (!dataGlobal.length)
+            $("tabla-body").innerHTML =
+              `<tr><td colspan="8" style="text-align:center; color:red; padding:20px;">Error de conexión.</td></tr>`;
         } finally {
-          clearTimeout(t); cargando = false; $("btn-refresh").disabled = false;
+          clearTimeout(t);
+          cargando = false;
+          $("btn-refresh").disabled = false;
         }
       }
 
@@ -369,50 +1060,83 @@
           dataGlobal.forEach((a) => {
             // Manejar asesores vacíos en el select para la Bolsa de Leads
             let val = a[k] ? String(a[k]).trim() : "";
-            if (k === 'asesor' && val === "") val = "Sin Asignar (Bolsa)";
+            if (k === "asesor" && val === "") val = "Sin Asignar (Bolsa)";
             if (val) set.add(val);
           });
-          
+
           const select = $(FILTROS_DOM[k]);
           const previo = select.value;
           let html = `<option value="ALL">${esc(FILTROS_DINAMICOS[k])}</option>`;
-          Array.from(set).sort(collator.compare).forEach(item => html += `<option value="${esc(item)}">${esc(item)}</option>`);
+          Array.from(set)
+            .sort(collator.compare)
+            .forEach(
+              (item) =>
+                (html += `<option value="${esc(item)}">${esc(item)}</option>`),
+            );
           select.innerHTML = html;
-          if (Array.from(select.options).some((o) => o.value === previo)) select.value = previo;
+          if (Array.from(select.options).some((o) => o.value === previo))
+            select.value = previo;
         });
       }
 
       function procesarFiltros() {
-        const terminos = normalizar($("searchInput").value).split(" ").filter(Boolean);
-        const f = {}; Object.keys(FILTROS_DOM).forEach((k) => (f[k] = $(FILTROS_DOM[k]).value));
+        const terminos = normalizar($("searchInput").value)
+          .split(" ")
+          .filter(Boolean);
+        const f = {};
+        Object.keys(FILTROS_DOM).forEach(
+          (k) => (f[k] = $(FILTROS_DOM[k]).value),
+        );
 
         datosFiltrados = dataGlobal.filter((a) => {
           if (f.curso !== "ALL" && a.curso !== f.curso) return false;
           if (f.status !== "ALL" && a.status !== f.status) return false;
           if (f.ciclo !== "ALL" && a.ciclo !== f.ciclo) return false;
-          if (f.modalidad !== "ALL" && a.modalidad !== f.modalidad) return false;
-          
+          if (f.modalidad !== "ALL" && a.modalidad !== f.modalidad)
+            return false;
+
           // Control del filtro de asesor
-          let asesorLabel = a.asesor ? String(a.asesor).trim() : "Sin Asignar (Bolsa)";
+          let asesorLabel = a.asesor
+            ? String(a.asesor).trim()
+            : "Sin Asignar (Bolsa)";
           if (f.asesor !== "ALL" && asesorLabel !== f.asesor) return false;
-          
-          if (f.expediente !== "ALL" && (f.expediente === "con") !== a._conExp) return false;
-          if (f.pago !== "ALL" && (f.pago === "sin") !== a._sinPago) return false;
+
+          if (f.expediente !== "ALL" && (f.expediente === "con") !== a._conExp)
+            return false;
+          if (f.pago !== "ALL" && (f.pago === "sin") !== a._sinPago)
+            return false;
           return terminos.every((t) => a._idx.includes(t));
         });
-        
+
         datosFiltrados.sort((a, b) => {
-           let valA = a[currentSortColumn] || "";
-           let valB = b[currentSortColumn] || "";
-           let r = collator.compare(valA, valB);
-           return currentSortAsc ? r : -r;
+          let r;
+          if (
+            currentSortColumn === "fechaRegistro" ||
+            currentSortColumn === "fechaServo"
+          ) {
+            r = tsFecha(a[currentSortColumn]) - tsFecha(b[currentSortColumn]);
+          } else {
+            r = collator.compare(
+              a[currentSortColumn] || "",
+              b[currentSortColumn] || "",
+            );
+          }
+          return currentSortAsc ? r : -r;
         });
 
         $("metric-total").innerText = datosFiltrados.length;
-        $("metric-pendientes").innerText = datosFiltrados.filter(a => !a._conExp).length;
-        $("metric-sinpago").innerText = datosFiltrados.filter(a => a._sinPago).length;
-        
-        paginaActual = 1; $("tabla-body").innerHTML = ""; renderizarBloqueTabla();
+        $("metric-pendientes").innerText = datosFiltrados.filter(
+          (a) => !a._conExp,
+        ).length;
+        $("metric-sinpago").innerText = datosFiltrados.filter(
+          (a) => a._sinPago,
+        ).length;
+        $("metric-nuevos").innerText = datosFiltrados.filter(
+          (a) => String(a.asesor || "").trim() !== "" && a._conExp,
+        ).length;
+        paginaActual = 1;
+        $("tabla-body").innerHTML = "";
+        renderizarBloqueTabla();
       }
 
       function filaHTML(a) {
@@ -427,38 +1151,52 @@
           btnAtender = `<button type="button" class="btn" style="background: #fd0000; color: #ffffff; margin-right: 5px; border: 1px solid #ef0000; text-transform: uppercase; font-weight: 700;" data-action="atender" data-id="${id}">Atender</button>`;
         } else {
           // Extraemos solo el primer nombre del asesor para que quepa en el badge
-          let nomCorto = a.asesor.replace(/(Lic\.|Mtro\.|Dra\.)\s/ig, '').split(" ")[0];
+          let nomCorto = a.asesor
+            .replace(/(Lic\.|Mtro\.|Dra\.)\s/gi, "")
+            .split(" ")[0];
           btnAtender = `<span class="badge badge-blue" style="margin-right:5px;" title="${esc(a.asesor)}">👤 ${esc(nomCorto)}</span>`;
         }
 
         const btnPerfil = `<button type="button" class="btn btn-view" data-action="perfil" data-id="${id}">Perfil</button>`;
         const btnEdit = `<button type="button" class="btn btn-view" style="background:var(--upm-gold); color:black;" data-action="editar" data-id="${id}">Editar</button>`;
-        const btnDrive = url ? `<a class="btn btn-drive" href="${esc(url)}" target="_blank">Drive</a>` : "";
+        const btnDrive = url
+          ? `<a class="btn btn-drive" href="${esc(url)}" target="_blank">Drive</a>`
+          : "";
 
         return `
-          <tr class="${a._conExp ? "" : "row-missing-files"}">
-            <td style="color:#888; font-size:11px; font-weight:700;">${id}</td>
-            <td><div style="font-weight:600; color:var(--crm-blue);">${nom}</div><div style="font-size:11px; color:#777;">${esc(a.correo)}</div></td>
-            <td>${mat && normalizar(mat) !== "no matriculado" ? `<span class="badge badge-green">${esc(mat)}</span>` : `<span class="badge badge-yellow">Pendiente</span>`}</td>
-            <td style="font-size:12px;">${esc(a.curso)}</td>
-            <td><span class="badge badge-blue">${esc(a.status || "Sin estatus")}</span></td>
-            <td style="color:#666; font-size:11px;">${esc(fmtFecha(a.fechaRegistro) || "-")}</td>
-            <td style="color:#666; font-size:11px;"><strong>${esc(fmtFecha(a.fechaServo) || "-")}</strong></td>
-            <td style="white-space:nowrap;">${btnAtender} ${btnPerfil} ${btnEdit} ${btnDrive}</td>
-          </tr>`;
+                <tr class="${a._conExp ? "" : "row-missing-files"}">
+                  <td style="color:#888; font-size:11px; font-weight:700;">${id}</td>
+                  <td><div style="font-weight:600; color:var(--crm-blue);">${nom}</div><div style="font-size:11px; color:#777;">${esc(a.correo)}</div></td>
+                  <td>${mat && normalizar(mat) !== "no matriculado" ? `<span class="badge badge-green">${esc(mat)}</span>` : `<span class="badge badge-yellow">Pendiente</span>`}</td>
+                  <td style="font-size:12px;">${esc(a.curso)}</td>
+                  <td><span class="badge badge-blue">${esc(a.status || "Sin estatus")}</span></td>
+                  <td style="color:#666; font-size:11px;">${esc(fmtFecha(a.fechaRegistro, true) || "-")}</td>
+                  <td style="color:#666; font-size:11px;"><strong>${esc(fmtFecha(a.fechaServo) || "-")}</strong></td>
+                  <td style="white-space:nowrap;">${btnAtender} ${btnPerfil} ${btnEdit} ${btnDrive}</td>
+                </tr>`;
       }
 
       function renderizarBloqueTabla() {
-        const inicio = (paginaActual - 1) * ITEMS_POR_PAGINA, fin = inicio + ITEMS_POR_PAGINA;
+        const inicio = (paginaActual - 1) * ITEMS_POR_PAGINA,
+          fin = inicio + ITEMS_POR_PAGINA;
         if (datosFiltrados.length === 0) {
-           $("tabla-body").innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#666;">No hay registros.</td></tr>`;
-           $("btn-load-more").style.display = "none"; return;
+          $("tabla-body").innerHTML =
+            `<tr><td colspan="8" style="text-align:center; padding:30px; color:#666;">No hay registros.</td></tr>`;
+          $("btn-load-more").style.display = "none";
+          return;
         }
-        $("tabla-body").insertAdjacentHTML("beforeend", datosFiltrados.slice(inicio, fin).map(filaHTML).join(""));
-        $("btn-load-more").style.display = (fin < datosFiltrados.length) ? "block" : "none";
+        $("tabla-body").insertAdjacentHTML(
+          "beforeend",
+          datosFiltrados.slice(inicio, fin).map(filaHTML).join(""),
+        );
+        $("btn-load-more").style.display =
+          fin < datosFiltrados.length ? "block" : "none";
       }
 
-      function cargarMasRegistros() { paginaActual++; renderizarBloqueTabla(); }
+      function cargarMasRegistros() {
+        paginaActual++;
+        renderizarBloqueTabla();
+      }
 
       // =========================================================
       // FUNCIONES DE LA BOLSA DE LEADS (ATENDER)
@@ -478,14 +1216,15 @@
 
       async function confirmarAsignacion() {
         const select = $("selectAsesorModal");
-        if (!select.value) return toast("Por favor selecciona tu nombre en la lista.", "warn");
+        if (!select.value)
+          return toast("Por favor selecciona tu nombre en la lista.", "warn");
 
         const [correoAsesor, nombreAsesor] = select.value.split("|");
         const payload = {
           action: "atender",
           idRegistro: idParaAsignar,
           asesor: nombreAsesor,
-          correoAsesor: correoAsesor
+          correoAsesor: correoAsesor,
         };
 
         const btn = $("btn-confirmar-asignacion");
@@ -495,7 +1234,7 @@
         try {
           const res = await fetch(API_URL, {
             method: "POST",
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
           });
           const r = await res.json();
           if (r.status === "success") {
@@ -517,84 +1256,158 @@
       // FUNCIONES BÁSICAS DE SIDEBAR Y FORMULARIOS
       // =========================================================
       function abrirPerfilCRM(id) {
-        const a = mapaPorId.get(String(id)); if (!a) return;
+        const a = mapaPorId.get(String(id));
+        if (!a) return;
         $("crm-nombre").innerText = a.nombreCompleto || "Sin Nombre";
+        $("crm-avatar").innerText = (a.nombres || a.nombreCompleto || "A")
+          .charAt(0)
+          .toUpperCase();
+        $("crm-id-fecha").innerText =
+          `ID: ${a.idRegistro} | Formulario: ${fmtFecha(a.fechaRegistro) || "-"}`;
         let h = "";
         PERFIL.forEach(([titulo, keys]) => {
           h += `<div class="crm-section"><h3>${esc(titulo)}</h3><div class="crm-grid">`;
-          keys.forEach((k) => { h += `<div class="crm-item"><span class="crm-label">${esc(LABEL[k])}</span><span class="crm-val">${esc(a[k] || "N/A")}</span></div>`; });
+          keys.forEach((k) => {
+            let val;
+            if (k === "urlExpediente" && urlSegura(a[k]))
+              val = `<a href="${esc(urlSegura(a[k]))}" target="_blank" rel="noopener">Abrir carpeta en Drive</a>`;
+            else val = esc(fmtCampo(k, a[k]) || "N/A");
+            h += `<div class="crm-item"><span class="crm-label">${esc(LABEL[k])}</span><span class="crm-val" style="user-select:text">${val}</span></div>`;
+          });
           h += "</div></div>";
         });
         $("crm-content").innerHTML = h;
-        $("crmSidebar").classList.add("active"); $("crmOverlay").style.display = "block";
+        $("crmSidebar").inert = false;
+        $("crmSidebar").classList.add("active");
+        $("crmOverlay").style.display = "block";
       }
-      function cerrarSidebar() { $("crmSidebar").classList.remove("active"); $("crmOverlay").style.display = "none"; }
-
+      function cerrarSidebar() {
+        $("crmSidebar").classList.remove("active");
+        $("crmOverlay").style.display = "none";
+        $("crmSidebar").inert = true;
+      }
       function construirFormulario() {
-        let h = "", listas = "";
+        let h = "",
+          listas = "";
         CAMPOS.forEach((c) => {
-          if (c.sec) { h += `<h3 class="form-section" style="grid-column: 1 / -1; margin-top:15px; color:var(--upm-red); border-bottom:1px solid #ccc;">${esc(c.sec)}</h3>`; return; }
-          const ctl = c.t === "select" ? `<select id="f_${c.k}"></select>` : `<input type="${c.t || "text"}" id="f_${c.k}" ${c.ro ? "disabled" : ""} />`;
+          if (c.sec) {
+            h += `<h3 class="form-section" style="grid-column: 1 / -1; margin-top:15px; color:var(--upm-red); border-bottom:1px solid #ccc;">${esc(c.sec)}</h3>`;
+            return;
+          }
+          const ctl =
+            c.t === "select"
+              ? `<select id="f_${c.k}"></select>`
+              : `<input type="${c.t || "text"}" id="f_${c.k}" ${c.ro ? "disabled" : ""} />`;
           h += `<div class="form-group${c.full ? " full" : ""}"><label>${esc(c.l)}</label>${ctl}</div>`;
         });
         $("form-fields").innerHTML = h;
       }
       function actualizarListas() {
-        const s = new Set(["Nuevo Ingreso", "Reinscripción", "Baja", "Egresado", "Pendiente de Asignar", "En Seguimiento"]);
+        const s = new Set([
+          "Nuevo Ingreso",
+          "Reinscripción",
+          "Baja",
+          "Egresado",
+          "Pendiente de Asignar",
+          "En Seguimiento",
+        ]);
         dataGlobal.forEach((a) => a.status && s.add(a.status));
-        $("f_status").innerHTML = Array.from(s).map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+        $("f_status").innerHTML = Array.from(s)
+          .map((v) => `<option value="${esc(v)}">${esc(v)}</option>`)
+          .join("");
       }
 
       function abrirModalFormulario(modo, idRegistro = null) {
         $("registroForm").reset();
         const a = modo === "editar" ? mapaPorId.get(String(idRegistro)) : null;
-        $("modal-titulo").innerText = a ? "Editar Registro Completo" : "Agregar Nuevo Registro (Bolsa)";
+        $("modal-titulo").innerText = a
+          ? "Editar Registro Completo"
+          : "Agregar Nuevo Registro (Bolsa)";
         $("f_action").value = a ? "update" : "add";
-        
         CAMPOS.forEach((c) => {
           if (!c.k || c.ro) return;
-          $("f_" + c.k).value = (a ? (a[c.k] || "") : "");
+          let val = a ? a[c.k] || "" : "";
+          if (c.k === "fechaServo")
+            val = fechaInput(val); // el input type="date" necesita yyyy-mm-dd
+          else val = fmtCampo(c.k, val);
+          $("f_" + c.k).value = val;
         });
-        
+
         if (!a) $("f_status").value = "Pendiente de Asignar"; // Default para nuevos ingresos manuales
-        
+
         $("formModal").style.display = "flex";
       }
-      function cerrarModal() { $("formModal").style.display = "none"; }
-      function cerrarModalExterno(e) { if (e.target.id === "formModal") cerrarModal(); }
+      function cerrarModal() {
+        $("formModal").style.display = "none";
+      }
+      function cerrarModalExterno(e) {
+        if (e.target.id === "formModal") cerrarModal();
+      }
 
       async function guardarFormulario(e) {
         e.preventDefault();
         const accion = $("f_action").value;
         let payload = { action: accion };
-        CAMPOS.forEach((c) => { if (c.k && !c.ro) payload[c.k] = $("f_" + c.k).value; });
-        
+        CAMPOS.forEach((c) => {
+          if (c.k && !c.ro) payload[c.k] = $("f_" + c.k).value;
+        });
+
         if (accion === "update") payload.idRegistro = $("f_idRegistro").value;
 
-        const btn = $("btn-submit-form"); btn.innerText = "Guardando..."; btn.disabled = true;
+        const btn = $("btn-submit-form");
+        btn.innerText = "Guardando...";
+        btn.disabled = true;
         try {
-          const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
           const r = await res.json();
-          if (r.status === "success") { cerrarModal(); toast("Datos guardados."); cargarDatos(); }
-        } catch { toast("Error de conexión", "error"); } finally { btn.innerText = "Guardar Registro"; btn.disabled = false; }
+          if (r.status === "success") {
+            cerrarModal();
+            toast("Datos guardados.");
+            cargarDatos();
+          }
+        } catch {
+          toast("Error de conexión", "error");
+        } finally {
+          btn.innerText = "Guardar Registro";
+          btn.disabled = false;
+        }
       }
 
       // Eventos
       document.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-action]"); if (!b) return;
+        const b = e.target.closest("[data-action]");
+        if (!b) return;
         if (b.dataset.action === "perfil") abrirPerfilCRM(b.dataset.id);
-        else if (b.dataset.action === "editar") abrirModalFormulario("editar", b.dataset.id);
-        else if (b.dataset.action === "atender") abrirModalAsignacion(b.dataset.id); // <--- BOTON ATENDER
+        else if (b.dataset.action === "editar")
+          abrirModalFormulario("editar", b.dataset.id);
+        else if (b.dataset.action === "atender")
+          abrirModalAsignacion(b.dataset.id); // <--- BOTON ATENDER
       });
 
-      $("searchInput").addEventListener("input", () => setTimeout(procesarFiltros, 300));
-      Object.values(FILTROS_DOM).forEach((id) => $(id).addEventListener("change", procesarFiltros));
-      $("btn-nuevo").addEventListener("click", () => abrirModalFormulario("nuevo"));
+      $("searchInput").addEventListener("input", () =>
+        setTimeout(procesarFiltros, 300),
+      );
+      Object.values(FILTROS_DOM).forEach((id) =>
+        $(id).addEventListener("change", procesarFiltros),
+      );
+      $("btn-nuevo").addEventListener("click", () =>
+        abrirModalFormulario("nuevo"),
+      );
       $("btn-refresh").addEventListener("click", cargarDatos);
-      $("btn-limpiar").addEventListener("click", () => { $("searchInput").value = ""; Object.values(FILTROS_DOM).forEach(id => $(id).value = "ALL"); procesarFiltros(); });
+      $("btn-limpiar").addEventListener("click", () => {
+        $("searchInput").value = "";
+        Object.values(FILTROS_DOM).forEach((id) => ($(id).value = "ALL"));
+        procesarFiltros();
+      });
 
       construirFormulario();
-      try { const c = JSON.parse(sessionStorage.getItem(CACHE_KEY)); if (c) aplicarDatos(c.data); } catch (e) {}
+      try {
+        const c = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+        if (c) aplicarDatos(c.data);
+      } catch (e) {}
       cargarDatos();
     </script>
   </body>
